@@ -3,134 +3,371 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>jim0thy</title>
-  <meta name="description" content="Jim's corner of the internet: a home for projects, experiments and odds and ends.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
+  <title>Jim Gillett</title>
+  <meta name="description" content="Jim Gillett's small side projects: quizzes, toys and experiments.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='18' y='84' font-family='Arial Rounded MT Bold,Arial' font-weight='900' font-size='92' fill='%23E23D3A'>J</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf8f5;
-      --fg: #1d1d1f;
-      --muted: #6b6b70;
-      --accent: #d9480f;
-      --card: #ffffff;
-      --border: #e7e3dd;
-      color-scheme: light dark;
+      --door: #D5EAE2;
+      --ink: #1E2942;
+      --muted: #46576A;
+      --link: #2153B8;
+      --paper: #FFFDF7;
+      --paper-ink: #1E2942;
+      --paper-muted: #55637A;
+      --red: #E23D3A;
+      --yellow: #F2B21B;
+      --blue: #2E6BDB;
+      --green: #1B9152;
+      --shade: 30, 41, 66;
+      --display: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+      --text: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #141416;
-        --fg: #ededed;
-        --muted: #9a9aa0;
-        --accent: #ff8a4c;
-        --card: #1c1c1f;
-        --border: #2c2c30;
+        --door: #17222C;
+        --ink: #E9EFF3;
+        --muted: #A9B7C3;
+        --link: #8FB4FF;
+        --shade: 0, 0, 0;
       }
     }
+
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-      background: var(--bg);
-      color: var(--fg);
-      font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--door);
+      color: var(--ink);
+      font: 1.125rem/1.6 var(--text);
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
+    a:hover { text-decoration-thickness: 0.15em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
     main {
-      max-width: 640px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 14vh 20px 64px;
+      padding: clamp(40px, 10vh, 96px) 20px 56px;
     }
-    .avatar {
-      display: block;
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      margin: 0 0 1.5rem;
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-    h1 {
-      font-size: clamp(2.2rem, 6vw, 3rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin: 0 0 1rem;
-    }
-    h1 .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 0.4s 1; }
-    @keyframes wave {
-      0%, 60%, 100% { transform: rotate(0); }
-      10%, 30% { transform: rotate(14deg); }
-      20% { transform: rotate(-8deg); }
-      40% { transform: rotate(-4deg); }
-      50% { transform: rotate(10deg); }
-    }
-    @media (prefers-reduced-motion: reduce) { h1 .wave { animation: none; } }
-    p { margin: 0 0 1rem; }
-    .lede { font-size: 1.15rem; }
-    .muted { color: var(--muted); }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:hover { text-decoration-thickness: 2px; }
 
-    h2 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin: 3.5rem 0 1rem;
+    /* ---------- The magnet letters and photo ---------- */
+    .door {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 24px;
     }
-    .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    .projects a {
+    .magnets {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(3.4rem, 15vw, 7.25rem);
+      line-height: 0.95;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .word { display: block; white-space: nowrap; }
+    .word + .word { margin-top: 0.06em; }
+    .m {
+      display: inline-block;
+      margin-right: 0.03em;
+      cursor: grab;
+      touch-action: none;
+      color: var(--c);
+      text-shadow:
+        0 0.03em 0 color-mix(in srgb, var(--c) 70%, black),
+        0 0.05em 0 color-mix(in srgb, var(--c) 60%, black),
+        0 0.11em 0.1em rgba(var(--shade), 0.28);
+      transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg));
+      transition: transform 0.18s cubic-bezier(.3,1.4,.5,1);
+    }
+    .m.dragging {
+      position: relative;
+      z-index: 2;
+      cursor: grabbing;
+      transition: none;
+      transform: translate(var(--x, 0px), var(--y, 0px)) rotate(0deg) scale(1.08);
+      text-shadow:
+        0 0.03em 0 color-mix(in srgb, var(--c) 70%, black),
+        0 0.05em 0 color-mix(in srgb, var(--c) 60%, black),
+        0 0.3em 0.25em rgba(var(--shade), 0.22);
+    }
+    .m.back { transition: transform 0.45s cubic-bezier(.3,1.3,.5,1); }
+    .m.drop {
+      animation: drop 0.7s cubic-bezier(.2,.9,.3,1.25) backwards;
+      animation-delay: calc(var(--i) * 55ms + 150ms);
+    }
+    @keyframes drop {
+      0% { opacity: 0; transform: translate(0, -0.6em) rotate(calc(var(--r) * -3)) scale(1.15); }
+      60% { opacity: 1; }
+    }
+    .hint {
+      position: relative;
+      z-index: 3;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 18px 0 0;
+      min-height: 1.6em;
+    }
+    .hint button {
+      font: inherit;
+      color: var(--link);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .photo {
+      position: relative;
+      margin: 0.6rem 0 0;
+      padding: 9px 9px 30px;
+      background: var(--paper);
+      transform: rotate(4deg);
+      box-shadow: 0 1px 2px rgba(var(--shade), 0.18), 0 10px 22px -8px rgba(var(--shade), 0.35);
+    }
+    .photo img {
       display: block;
-      padding: 16px 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: inherit;
-      text-decoration: none;
-      transition: border-color .15s, transform .15s;
+      width: clamp(96px, 20vw, 148px);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: #cfd8dc;
     }
-    .projects a:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .projects strong { display: block; }
-    .projects span { color: var(--muted); font-size: 0.95rem; }
-    .empty {
-      padding: 18px;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      color: var(--muted);
+    .photo figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 6px;
       text-align: center;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--paper-muted);
+    }
+    .pin {
+      position: absolute;
+      top: -10px; left: 50%;
+      width: 22px; height: 22px;
+      margin-left: -11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pin) 55%, white) 0 18%, var(--pin) 45%, color-mix(in srgb, var(--pin) 70%, black) 100%);
+      box-shadow: 0 3px 4px rgba(var(--shade), 0.35);
     }
 
-    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 0; list-style: none; }
-    footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--muted);
+    /* ---------- Intro ---------- */
+    .intro { max-width: 34em; margin-top: clamp(32px, 6vh, 56px); }
+    .intro p { margin: 0 0 0.8em; }
+    .intro .lede { font-size: 1.3rem; line-height: 1.45; }
+
+    /* ---------- Projects ---------- */
+    h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      margin: clamp(48px, 9vh, 72px) 0 28px;
+    }
+    .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+    .note {
+      position: relative;
+      display: block;
+      max-width: 30rem;
+      padding: 30px 28px 24px;
+      background: var(--paper);
+      color: var(--paper-ink);
+      text-decoration: none;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 1px 2px rgba(var(--shade), 0.16), 0 14px 26px -12px rgba(var(--shade), 0.4);
+      transition: transform 0.25s cubic-bezier(.3,1.3,.5,1), box-shadow 0.25s;
+    }
+    .notes li:nth-child(even) .note { transform: rotate(1.2deg); }
+    .notes li .note:hover, .notes li .note:focus-visible {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 1px 2px rgba(var(--shade), 0.16), 0 22px 34px -14px rgba(var(--shade), 0.45);
+    }
+    .note .pin { --pin: var(--blue); }
+    .note-title {
+      display: block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+    .note-title span { color: var(--c); text-shadow: 0 0.04em 0 color-mix(in srgb, var(--c) 65%, black); }
+    .note-body { display: block; color: var(--paper-muted); }
+    .note-go {
+      display: inline-block;
+      margin-top: 14px;
+      font-weight: 700;
+      color: #2153B8;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    /* ---------- Footer ---------- */
+    .elsewhere { margin: clamp(48px, 9vh, 72px) 0 0; }
+    footer { margin-top: 28px; font-size: 0.9rem; color: var(--muted); }
+
+    @media (max-width: 560px) {
+      .door { grid-template-columns: 1fr; gap: 12px; }
+      .photo { order: -1; justify-self: start; transform: rotate(-3deg); margin: 4px 0 12px 6px; padding-bottom: 24px; }
+      .photo img { width: 92px; }
+      .photo figcaption { font-size: 0.8rem; bottom: 3px; }
+      .note { padding: 26px 22px 20px; }
+      .note-title { font-size: 1.7rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .m.drop { animation: none; }
+      .m, .m.back, .note { transition: none; }
     }
   </style>
 </head>
 <body>
   <main>
-    <img class="avatar" src="https://github.com/jim0thy.png?size=176" alt="Jim Gillett" width="88" height="88">
-    <h1>Hi, I'm Jim <span class="wave" aria-hidden="true">👋</span></h1>
-    <p class="lede">Welcome to my little corner of the internet.</p>
-    <p class="muted">I like building things, tinkering with code, and seeing what I can make. This site is where I'll put the bits and pieces I'm working on: projects, experiments, and whatever else seems worth sharing.</p>
+    <header class="door">
+      <div>
+        <h1 class="magnets">
+          <span class="sr-only">Jim Gillett</span>
+          <span class="word" aria-hidden="true" data-word="JIM"></span>
+          <span class="word" aria-hidden="true" data-word="GILLETT"></span>
+        </h1>
+        <p class="hint" id="hint" aria-live="polite">Go on, move the letters about.</p>
+      </div>
+      <figure class="photo">
+        <span class="pin" style="--pin: var(--red)"></span>
+        <img src="https://avatars.githubusercontent.com/jim0thy?s=296" alt="Jim's GitHub avatar" width="148" height="148">
+        <figcaption>me</figcaption>
+      </figure>
+    </header>
 
-    <h2>Things I've made</h2>
-    <!--
-      Add projects here as you publish them. Each one is a list item like:
-      <li><a href="/my-project/"><strong>My project</strong><span>A one-line description.</span></a></li>
-    -->
-    <ul class="projects">
-      <li><a href="/movie-missing-vowels/"><strong>MSSNG VWLS</strong><span>A daily film quiz: ten film titles with the vowels taken out. Can you name them all?</span></a></li>
-    </ul>
+    <section class="intro">
+      <p class="lede">I make small things in my spare time: quizzes, toys and experiments that scratch an itch.</p>
+      <p>This is where they get stuck up for people to see. Some are finished, some are not, and all of them are free to play with.</p>
+    </section>
 
-    <h2>Find me</h2>
-    <ul class="links">
-      <li><a href="https://github.com/jim0thy">GitHub</a></li>
-    </ul>
+    <section aria-labelledby="fridge">
+      <h2 id="fridge">On the fridge</h2>
+      <!--
+        To add a project, copy the <li> below and change the link, title and text.
+        Each part of the title is a <span> with a magnet colour: --red, --yellow, --blue or --green.
+      -->
+      <ul class="notes">
+        <li>
+          <a class="note" href="/movie-missing-vowels/">
+            <span class="pin"></span>
+            <span class="note-title"><span style="--c: var(--red)">MSSNG</span> <span style="--c: var(--blue)">VWLS</span></span>
+            <span class="note-body">A daily film quiz. You get ten film titles with the vowels and spaces taken out, and you type in the full titles against the clock.</span>
+            <span class="note-go">Play today's quiz</span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
+    <p class="elsewhere">More of my code is on <a href="https://github.com/jim0thy">GitHub</a>.</p>
     <footer>© <span id="year">2026</span> Jim Gillett</footer>
   </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function () {
+      var colours = ['--red', '--yellow', '--blue', '--green'];
+      // Fixed tilts, so the letters look hand-placed but sit the same way on every visit.
+      var tilts = [-6, 4, -3, 7, -5, 3, -8, 5, -2, 6];
+      var letters = [];
+      var i = 0;
+
+      document.querySelectorAll('.word').forEach(function (word) {
+        word.dataset.word.split('').forEach(function (ch) {
+          var m = document.createElement('span');
+          m.className = 'm drop';
+          m.textContent = ch;
+          m.style.setProperty('--c', 'var(' + colours[i % colours.length] + ')');
+          m.style.setProperty('--r', tilts[i % tilts.length] + 'deg');
+          m.style.setProperty('--i', i);
+          m.addEventListener('animationend', function () { m.classList.remove('drop'); }, { once: true });
+          word.appendChild(m);
+          letters.push(m);
+          i++;
+        });
+      });
+
+      var hint = document.getElementById('hint');
+      var hintText = hint.textContent;
+      var moved = false;
+
+      function offset(m, axis) { return parseFloat(m.style.getPropertyValue(axis)) || 0; }
+
+      function showReset() {
+        if (moved) return;
+        moved = true;
+        hint.textContent = '';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = 'Put the letters back';
+        b.addEventListener('click', function () {
+          letters.forEach(function (m) {
+            m.classList.add('back');
+            m.style.removeProperty('--x');
+            m.style.removeProperty('--y');
+            setTimeout(function () { m.classList.remove('back'); }, 500);
+          });
+          moved = false;
+          hint.textContent = hintText;
+        });
+        hint.appendChild(b);
+      }
+
+      letters.forEach(function (m) {
+        var startX, startY, baseX, baseY, home;
+
+        m.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          m.setPointerCapture(e.pointerId);
+          m.classList.remove('drop', 'back');
+          m.classList.add('dragging');
+          startX = e.clientX;
+          startY = e.clientY;
+          baseX = offset(m, '--x');
+          baseY = offset(m, '--y');
+          // Where the letter would sit with no offset, in page coordinates.
+          var r = m.getBoundingClientRect();
+          home = { left: r.left - baseX, right: r.right - baseX, top: r.top + scrollY - baseY };
+        });
+
+        m.addEventListener('pointermove', function (e) {
+          if (!m.classList.contains('dragging')) return;
+          var x = baseX + e.clientX - startX;
+          var y = baseY + e.clientY - startY;
+          // Keep the letter on screen: not past either side, or above the top of the page.
+          var w = document.documentElement.clientWidth;
+          if (home.left + x < 4) x = 4 - home.left;
+          if (home.right + x > w - 4) x = w - 4 - home.right;
+          if (home.top + y < 4) y = 4 - home.top;
+          m.style.setProperty('--x', x + 'px');
+          m.style.setProperty('--y', y + 'px');
+          if (Math.abs(x - baseX) + Math.abs(y - baseY) > 6) showReset();
+        });
+
+        function end() { m.classList.remove('dragging'); }
+        m.addEventListener('pointerup', end);
+        m.addEventListener('pointercancel', end);
+      });
+    })();
+  </script>
 </body>
 </html>
