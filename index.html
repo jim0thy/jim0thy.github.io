@@ -37,7 +37,16 @@
     main {
       max-width: 640px;
       margin: 0 auto;
-      padding: 18vh 20px 64px;
+      padding: 14vh 20px 64px;
+    }
+    .avatar {
+      display: block;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin: 0 0 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
     }
     h1 {
       font-size: clamp(2.2rem, 6vw, 3rem);
@@ -101,6 +110,7 @@
 </head>
 <body>
   <main>
+    <img class="avatar" src="https://github.com/jim0thy.png?size=176" alt="Jim Gillett" width="88" height="88">
     <h1>Hi, I'm Jim <span class="wave" aria-hidden="true">👋</span></h1>
     <p class="lede">Welcome to my little corner of the internet.</p>
     <p class="muted">I like building things, tinkering with code, and seeing what I can make. This site is where I'll put the bits and pieces I'm working on: projects, experiments, and whatever else seems worth sharing.</p>
