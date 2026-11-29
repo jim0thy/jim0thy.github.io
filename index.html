@@ -217,8 +217,7 @@
     }
 
     /* ---------- Footer ---------- */
-    .elsewhere { margin: clamp(48px, 9vh, 72px) 0 0; }
-    footer { margin-top: 28px; font-size: 0.9rem; color: var(--muted); }
+    footer { margin-top: clamp(48px, 9vh, 72px); font-size: 0.9rem; color: var(--muted); }
 
     @media (max-width: 560px) {
       .door { grid-template-columns: 1fr; gap: 12px; }
@@ -276,7 +275,6 @@
       </ul>
     </section>
 
-    <p class="elsewhere">More of my code is on <a href="https://github.com/jim0thy">GitHub</a>.</p>
     <footer>© <span id="year">2026</span> Jim Gillett</footer>
   </main>
 
