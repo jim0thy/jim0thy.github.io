@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='18' y='84' font-family='Arial Rounded MT Bold,Arial' font-weight='900' font-size='92' fill='%23E23D3A'>J</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --door: #D5EAE2;
@@ -177,12 +177,12 @@
       line-height: 1.2;
       margin: clamp(48px, 9vh, 72px) 0 28px;
     }
-    .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+    .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 36px; }
     .note {
       position: relative;
       display: block;
-      max-width: 30rem;
-      padding: 30px 28px 24px;
+      height: 100%;
+      padding: 14px 14px 22px;
       background: var(--paper);
       color: var(--paper-ink);
       text-decoration: none;
@@ -196,20 +196,36 @@
       box-shadow: 0 1px 2px rgba(var(--shade), 0.16), 0 22px 34px -14px rgba(var(--shade), 0.45);
     }
     .note .pin { --pin: var(--blue); }
+    /* Each game's own logo, drawn in that game's font and colours. */
+    .thumb {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .thumb-logo {
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 1.65rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
     .note-title {
       display: block;
       font-family: var(--display);
-      font-weight: 700;
-      font-size: 2rem;
-      line-height: 1.1;
-      letter-spacing: 0.02em;
-      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      margin: 18px 10px 6px;
     }
-    .note-title span { color: var(--c); text-shadow: 0 0.04em 0 color-mix(in srgb, var(--c) 65%, black); }
-    .note-body { display: block; color: var(--paper-muted); }
+    .note-body { display: block; margin: 0 10px; color: var(--paper-muted); font-size: 1.05rem; }
     .note-go {
       display: inline-block;
-      margin-top: 14px;
+      margin: 14px 10px 0;
       font-weight: 700;
       color: #2153B8;
       text-decoration: underline;
@@ -224,8 +240,6 @@
       .photo { order: -1; justify-self: start; transform: rotate(-3deg); margin: 4px 0 12px 6px; padding-bottom: 24px; }
       .photo img { width: 92px; }
       .photo figcaption { font-size: 0.8rem; bottom: 3px; }
-      .note { padding: 26px 22px 20px; }
-      .note-title { font-size: 1.7rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -261,14 +275,24 @@
       <h2 id="fridge">On the fridge</h2>
       <!--
         To add a project, copy the <li> below and change the link, title and text.
-        Each part of the title is a <span> with a magnet colour: --red, --yellow, --blue or --green.
+        The thumbnail's --bg and --fg are the game's background and logo colours.
       -->
       <ul class="notes">
         <li>
           <a class="note" href="/movie-missing-vowels/">
             <span class="pin"></span>
-            <span class="note-title"><span style="--c: var(--red)">MSSNG</span> <span style="--c: var(--blue)">VWLS</span></span>
+            <span class="thumb" style="--bg: #2a2140; --fg: #f1edf8" aria-hidden="true"><span class="thumb-logo">MSSNG MV VWLS</span></span>
+            <span class="note-title">Missing Movie Vowels</span>
             <span class="note-body">A daily film quiz. You get ten film titles with the vowels and spaces taken out, and you type in the full titles against the clock.</span>
+            <span class="note-go">Play today's quiz</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" href="/song-missing-vowels/">
+            <span class="pin" style="--pin: var(--yellow)"></span>
+            <span class="thumb" style="--bg: #14202a; --fg: #eef2f4" aria-hidden="true"><span class="thumb-logo">MSSNG SNG VWLS</span></span>
+            <span class="note-title">Missing Song Vowels</span>
+            <span class="note-body">The same idea with ten well-known UK hits. Stuck on one? Ask for the artist.</span>
             <span class="note-go">Play today's quiz</span>
           </a>
         </li>
