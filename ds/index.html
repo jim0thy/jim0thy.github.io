@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Auditorium: the design system for jim0thy.com's daily games</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#2a2140" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Schibsted+Grotesk:wght@400..700&display=swap" />
+  <link rel="stylesheet" href="auditorium.css" />
+  <style>
+    /* Specimen-page layout only. Nothing here is part of the system. */
+    .app { max-width: 720px; }
+    .wordmark .v { color: transparent; -webkit-text-stroke: 1.5px var(--dusk); text-shadow: none; animation: vowel-out 0.9s 0.5s ease-in both; }
+    @keyframes vowel-out { from { color: var(--screen); -webkit-text-stroke-color: transparent; } to { color: transparent; -webkit-text-stroke-color: var(--dusk); } }
+    section { padding: 34px 0 8px; border-top: 1px solid var(--rule); margin-top: 34px; }
+    h2 { font-size: 1.3rem; margin: 0 0 6px; }
+    h3 { font-size: 1rem; margin: 26px 0 10px; color: var(--dusk); font-weight: 600; }
+    p.lede, section > p { color: var(--dusk); max-width: 60ch; margin: 0 0 16px; }
+    section > p strong, .lede strong { color: var(--text); font-weight: 600; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .swatches li { font-size: 0.85rem; color: var(--dusk); line-height: 1.35; }
+    .swatches i { display: block; height: 52px; border-radius: 6px; margin-bottom: 6px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+    .swatches b { display: block; color: var(--text); font-weight: 600; }
+    code { font-family: var(--screen-font); font-size: 0.92em; color: var(--text); }
+    .voice { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .voice .sample-screen { font-family: var(--screen-font); font-weight: 700; font-size: 2rem; letter-spacing: 0.12em; line-height: 1.1; }
+    .voice .sample-ui { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+    .demo { max-width: 420px; }
+    .demo + .demo { margin-top: 22px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .clue { margin: 0; font-family: var(--screen-font); font-weight: 700; letter-spacing: 0.12em; font-size: 2rem; text-align: center; }
+    .rules { margin: 0; padding-left: 1.2em; color: var(--dusk); max-width: 62ch; }
+    .rules li { margin-bottom: 12px; padding-left: 4px; }
+    .rules strong { color: var(--text); font-weight: 600; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { color: var(--dusk); font-weight: 600; }
+    td:first-child { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="intro">
+      <h1 class="wordmark" aria-label="Auditorium"><span aria-hidden="true"><span class="word"><span class="v">A</span><span class="v">U</span>D<span class="v">I</span>T<span class="v">O</span>R<span class="v">I</span><span class="v">U</span>M</span></span></h1>
+      <h2 class="intro-title">One room for every daily game.</h2>
+      <p class="lede">The design system behind the daily games on jim0thy.com, taken from Missing Movie Vowels. The page is the dark room. The puzzle is on the silver screen. The one button that matters is seat-velvet red. Each game brings its own <strong>screen</strong> and its own <strong>wordmark moment</strong>; everything else is shared.</p>
+      <p class="lede">Use it by loading <code>auditorium.css</code> before the game's own <code>style.css</code>. Source and notes: <a href="https://github.com/jim0thy/jim0thy.github.io/tree/master/ds" style="color:var(--text)">jim0thy.github.io/ds</a>.</p>
+    </header>
+
+    <section aria-labelledby="h-rules">
+      <h2 id="h-rules">The rules</h2>
+      <ol class="rules">
+        <li><strong>Same room.</strong> Every film game sits in the aubergine auditorium. A game about something else (Missing Song Vowels' hi-fi cabinet) may swap the room by changing token values, never the token names.</li>
+        <li><strong>Two voices.</strong> Courier Prime bold is the puzzle: clues, wordmark, logo, score, anything printed on a frame. Schibsted Grotesk explains and controls. No third typeface.</li>
+        <li><strong>One screen per view.</strong> The silver screen holds the puzzle. If the puzzle stays on screen at the end, the score goes on a score line beneath it; otherwise the score goes up on the same screen.</li>
+        <li><strong>Progress is the share grid filling in.</strong> Pips use exactly the share text's colours: green right, yellow close, red wrong, white skipped, empty unused.</li>
+        <li><strong>One moment of motion.</strong> The intro wordmark acts out the game's mechanic once (vowels empty out, a poster comes into focus). After that, things only move because the player did something.</li>
+        <li><strong>One velvet button per view.</strong> Everything else is a quiet outline button or text.</li>
+        <li><strong>Plain words, sentence case.</strong> No all-caps labels outside the screen voice. The same phrases in every game: "Start today's films", "Share result", "Next films in 3h 12m", "Preview: …".</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-colour">
+      <h2 id="h-colour">Colour</h2>
+      <p>Tokens are named for their role, so a game can retheme by changing values. Outcome colours match the share grid emoji.</p>
+      <h3>Room</h3>
+      <ul class="swatches">
+        <li><i style="background:var(--room)"></i><b>--room</b>#2a2140 auditorium</li>
+        <li><i style="background:var(--room-deep)"></i><b>--room-deep</b>#1f1830 back rows, inputs</li>
+        <li><i style="background:var(--raised)"></i><b>--raised</b>#342a4d hints, menus</li>
+        <li><i style="background:var(--rule)"></i><b>--rule</b>#40355a outlines</li>
+        <li><i style="background:var(--dusk)"></i><b>--dusk</b>#a79dbf secondary text</li>
+        <li><i style="background:var(--text)"></i><b>--text</b>#f1edf8</li>
+      </ul>
+      <h3>Screen and action</h3>
+      <ul class="swatches">
+        <li><i style="background:var(--screen)"></i><b>--screen</b>#eef1f5 silver screen</li>
+        <li><i style="background:var(--ink)"></i><b>--ink</b>#1d1729 text on it</li>
+        <li><i style="background:var(--accent)"></i><b>--accent</b>#b52a47 seat velvet</li>
+      </ul>
+      <h3>Outcomes</h3>
+      <ul class="swatches">
+        <li><i style="background:var(--good)"></i><b>--good</b>🟩 right</li>
+        <li><i style="background:var(--near)"></i><b>--near</b>🟨 close</li>
+        <li><i style="background:var(--bad)"></i><b>--bad</b>🟥 wrong</li>
+        <li><i style="background:var(--skip)"></i><b>--skip</b>⬜ skipped</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-type">
+      <h2 id="h-type">Type</h2>
+      <div class="voice">
+        <div><h3>Screen voice: Courier Prime 700, tracked out</h3><p class="sample-screen">THCNJRNG2</p></div>
+        <div><h3>UI voice: Schibsted Grotesk 400 to 700</h3><p class="sample-ui">Ten films with the vowels taken out.</p></div>
+      </div>
+      <p style="margin-top:16px">Body is 17px on 1.5. Steps: 0.78rem credits, 0.9rem notes, 1rem body, 1.15rem inputs and list titles, 1.75rem intro line, and the wordmark sized to fill the column.</p>
+    </section>
+
+    <section aria-labelledby="h-parts">
+      <h2 id="h-parts">Parts</h2>
+
+      <h3>Header and status row</h3>
+      <div class="demo">
+        <div class="top"><span class="logo">MSSNG MV VWLS</span><span class="puzzle-label">#18</span></div>
+        <div class="play-status">
+          <ol class="pips" aria-label="Example progress"><li class="correct"></li><li class="near"></li><li class="wrong"></li><li class="skipped"></li><li class="current"></li><li></li></ol>
+          <span class="total">00:41.2</span>
+        </div>
+      </div>
+
+      <h3>The screen</h3>
+      <div class="demo">
+        <div class="screen"><p class="clue">THCNJRNG2</p></div>
+        <p class="caption"><span>Film 1 of 10</span><span>This film 00:01.8</span></p>
+      </div>
+
+      <h3>Guessing</h3>
+      <div class="demo">
+        <ul class="hints"><li class="hint open"><span class="k">Released</span><span class="v">1977</span></li><li class="hint"><span class="k">Starring</span><span class="v">after 4 misses</span></li></ul>
+        <form class="guess inline" onsubmit="return false">
+          <div class="field"><input type="text" placeholder="Which film?" aria-label="Example guess" /></div>
+          <button class="btn primary" type="submit">Guess</button>
+          <button class="btn quiet" type="button">Skip</button>
+        </form>
+        <p class="feedback near">Right series, wrong film.</p>
+      </div>
+      <div class="demo">
+        <p class="notice">Preview: Poster Reveal starts properly on Monday 21 December. Until then there's a practice poster each day.</p>
+      </div>
+
+      <h3>Results</h3>
+      <div class="demo">
+        <div class="screen result-screen">
+          <p class="score">8/10</p>
+          <div class="squares"><span class="correct"></span><span class="correct"></span><span class="skipped"></span><span class="correct"></span><span class="correct"></span><span class="correct"></span><span class="correct"></span><span class="skipped"></span><span class="correct"></span><span class="correct"></span></div>
+        </div>
+        <dl class="stats"><div><dt>Total time</dt><dd>2:41</dd></div><div><dt>Average solve</dt><dd>0:16</dd></div><div><dt>Fastest</dt><dd>0:04</dd></div></dl>
+      </div>
+      <div class="demo">
+        <div class="scoreline"><p class="score">3/6</p><p class="verdict">Got it in 3.</p></div>
+        <ol class="result-list">
+          <li>
+            <div class="review">
+              <p class="outcome"><span class="dot"></span><span class="clue-small">THCNJRNG2</span></p>
+              <p class="film"><a class="title" href="#">The Conjuring 2</a> <span class="year">2016</span></p>
+              <p class="time">Named in 6.2 seconds</p>
+            </div>
+            <span class="poster-thumb" style="background:linear-gradient(160deg,#3c3355,#1f1830)"></span>
+          </li>
+        </ol>
+        <button class="btn primary wide" type="button">Share result</button>
+        <p class="next">Next films in <span>3h 12m</span></p>
+        <p class="credit">Film data and posters from TMDB. This game uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-games">
+      <h2 id="h-games">Each game's own part</h2>
+      <p>A game adds one screen and one wordmark moment, and nothing else that competes with them.</p>
+      <table>
+        <thead><tr><th>Game</th><th>Its screen</th><th>Its wordmark moment</th></tr></thead>
+        <tbody>
+          <tr><td>Missing Movie Vowels</td><td>CinemaScope screen with the vowelless title</td><td>The vowels empty out</td></tr>
+          <tr><td>Poster Reveal</td><td>A 2:3 screen with a silver mat; the poster sharpens per miss</td><td>The name comes into focus</td></tr>
+          <tr><td>Release Order</td><td>A film strip of silver frames, dragged into order</td><td>None: the game opens on the strip</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
