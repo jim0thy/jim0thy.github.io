@@ -398,11 +398,9 @@
     })();
   </script>
   <script type="module">
-    // Christmas Day: snow and fairy lights (add ?festive to preview them).
-    import { isChristmas, previewing, decorate } from "/festive.js";
-    const d = new Date();
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    if (isChristmas(key) || previewing()) decorate({ hat: ".magnets .m", light: true });
+    // Christmas Eve to Boxing Day: snow and fairy lights (add ?festive to preview them).
+    import { isFestive, previewing, decorate } from "/festive.js";
+    if (isFestive() || previewing()) decorate({ hat: ".magnets .m", light: true });
   </script>
 </body>
 </html>
