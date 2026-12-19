@@ -398,9 +398,11 @@
     })();
   </script>
   <script type="module">
-    // Christmas Eve to Boxing Day: snow and fairy lights (add ?festive to preview them).
-    import { isFestive, previewing, decorate } from "/festive.js";
-    if (isFestive() || previewing()) decorate({ hat: ".magnets .m", light: true });
+    // Christmas Eve to Boxing Day: snow and fairy lights. 9pm on New Year's Eve to 9pm on
+    // New Year's Day: fireworks and a countdown. (?festive or ?festive=newyear previews them.)
+    import { festiveTheme, decorate } from "/festive.js";
+    const theme = festiveTheme();
+    if (theme) decorate({ theme, hat: ".magnets .m", light: true });
   </script>
 </body>
 </html>
