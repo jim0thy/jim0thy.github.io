@@ -67,3 +67,4 @@ Specimen page: https://jim0thy.com/ds/
 | Missing Movie Vowels | CinemaScope screen with the vowelless title | The vowels empty out |
 | Poster Reveal | 2:3 screen with a silver mat; the poster sharpens per miss | The name comes into focus |
 | Release Order | A film strip of silver frames | None: the game opens on the strip |
+| Co-Star Chain | A tall screen with the actors and the films that join them | A link is drawn between the two words |
